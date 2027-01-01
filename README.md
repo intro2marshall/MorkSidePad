@@ -61,7 +61,7 @@ Mac 版使用项目自己的签名，未获 Apple 公证。先核对[发布页�
 
 ## 开发与贡献
 
-[完整源码包](https://github.com/intro2marshall/MorkSidePad/releases/download/v3.0.0/MorkSidePad-3.0.0-Source.zip)包含本仓库的标签快照和六份 AirPlay 相关上游源码。GitHub 自动生成的源码快照可使用[发行构建说明](docs/DISTRIBUTION.md)补齐上游输入。
+[完整源码包](https://github.com/intro2marshall/MorkSidePad/releases/download/v3.0.0/MorkSidePad-3.0.0-Source.zip)包含本仓库的标签快照和六份 AirPlay 相关上游源码。从 v3.0.0 源码包或标签复编时，请按[发行构建说明](docs/DISTRIBUTION.md)先应用构建补丁。直接克隆 `main` 已含修复。
 
 桌面控制界面使用 Tauri 2、Rust、React、TypeScript 和 Vite。Swift 原生模块处理虚拟显示器、画面、声音及输入，Android 负责硬件解码和触控采集。
 

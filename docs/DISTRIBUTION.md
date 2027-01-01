@@ -12,6 +12,18 @@
 
 完整源码包中，额外的原始归档位于 `build/upstream-native/inputs/`。包括 AirPlayer v0.3.0、UxPlay、ALAC、libplist、openssl-cmake 和 OpenSSL 3.4.4。修订、来源、大小和摘要见[固定输入](../scripts/upstream/inputs.json)。SDK、编译器、个人签名和开发缓存不随包提供。Mac 端的 Rust 和前端依赖由各自的锁文件固定。安装工具及首次取回依赖可能需要联网。
 
+### v3.0.0 标签与构建补丁
+
+当前 `main` 已包含修复。**只有从 v3.0.0 标签或下载的源码 ZIP 复编发行依赖时**，才需要把[构建补丁](https://github.com/intro2marshall/MorkSidePad/releases/download/v3.0.0/MorkSidePad-3.0.0-Rebuild.patch)放在项目根目录，先核对 SHA-256 并应用一次。安装 Mac 版或平板版无需补丁。
+
+```sh
+printf '%s  %s\n' b5a63228e2ab4ad1044375640b7a2d0b8795dd0c1aaf794c131bdc319dc33567 MorkSidePad-3.0.0-Rebuild.patch | shasum -a 256 -c - &&
+  git apply --check MorkSidePad-3.0.0-Rebuild.patch &&
+  git apply MorkSidePad-3.0.0-Rebuild.patch
+```
+
+原版在不同路径下编译时，六个库的 ELF 构建编号可能不同。补丁只更新 `scripts/upstream/native.py`，为 v3.0.0 的固定输入向链接器传入对应编号。所有库仍按原始清单逐字节验证 SHA-256。修改代码、工具链或发布新版本时，请重新生成编号和发行清单。
+
 ## 从源码构建与发行版相同配置的接收端
 
 在 Apple 芯片 Mac 上准备[开发工具](BUILD.md)，使用一个新目录。路径不要包含空格或 shell 特殊字符。以下命令在解压后的项目根目录执行。先按适用条款准备 Android SDK。第一条材料命令只补齐缺失的归档，包括 NDK r27 及 CMake 3.22.1。已备齐时可省略 `--fetch`。

@@ -168,11 +168,30 @@ def compile_receiver(abi, developer, run, distribution=False):
     if distribution:
         # Upstream Configure otherwise uses the newest API present in the NDK.
         config.append("-DOPENSSL_PARAMS=-D__ANDROID_API__=31")
-    if distribution and abi in ("arm64-v8a", "x86_64"):
-        # Also cover the external build, which forwards CMAKE_MODULE_LINKER_FLAGS.
-        config.extend(["-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON",
-                       "-DCMAKE_MODULE_LINKER_FLAGS=-Wl,-z,max-page-size=16384",
-                       "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-z,max-page-size=16384"])
+        # LLVM's automatic build ID includes debug paths before stripping.
+        # Reproduce the published v3.0.0 ELF notes across checkout directories.
+        # Every byte, including these notes, is still checked against SHA-256.
+        build_ids = {
+            "arm64-v8a": {
+                "libairplay_native.so": "79f4befd885ce57db9e3dad35da7365591dc38b6",
+                "libcrypto.so": "625adbda63b3c69fa7849d9c1d41d0061ac8ebce"
+            },
+            "armeabi-v7a": {
+                "libairplay_native.so": "68987de9d54874b1066858a13311c8015d5fe439",
+                "libcrypto.so": "3ee0da6925eeab17b0c4975c73383915c767130f"
+            },
+            "x86_64": {
+                "libairplay_native.so": "594caa9178613d51db36de9327cab80ee75b1de1",
+                "libcrypto.so": "9c6f419a44756feaaf3a88e009cebd28bd4690cc"
+            }
+        }[abi]
+        flags = ""
+        if abi in ("arm64-v8a", "x86_64"):
+            config.append("-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON")
+            flags = "-Wl,-z,max-page-size=16384 "
+        # openssl-cmake forwards MODULE flags. The receiver uses SHARED flags.
+        for kind, name in (("MODULE", "libcrypto.so"), ("SHARED", "libairplay_native.so")):
+            config.append(f"-DCMAKE_{kind}_LINKER_FLAGS={flags}-Wl,--build-id=0x{build_ids[name]}")
     print(f"Configuring {abi} offline.", flush=True)
     isolated(config, developer, logs / f"{abi}-configure.txt", run)
     print("Building airplay_native with one job.", flush=True)
