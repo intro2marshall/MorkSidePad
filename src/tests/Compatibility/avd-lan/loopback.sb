@@ -1,0 +1,13 @@
+(version 1)
+; One isolated process tree, never a machine-wide network change.
+(allow default)
+(deny network*)
+(allow network-bind (local ip "localhost:*") (local unix-socket))
+(allow network-inbound (local ip "localhost:*") (local unix-socket))
+(allow network-outbound (remote ip "localhost:*") (remote unix-socket))
+; Keep the normal developer ADB server and user credentials out of the lab.
+(deny network-outbound (remote ip "localhost:5037"))
+(deny file-read* file-write*
+    (regex #"^/Users/[^/]+/([.]android|[.]ssh|Library/Keychains)(/|$)"))
+; Do not delegate DNS lookups to the host resolver.
+(deny network-outbound (literal "/private/var/run/mDNSResponder"))

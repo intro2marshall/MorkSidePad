@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>padside · 网页输入测试</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#101d34;color:#e0e9fb;font:16px -apple-system,system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:30px 40px}h1{font-size:24px;margin:0 0 10px}h1 span{color:#87bdff}
+p{margin:0 0 24px;color:#b2c4df} label,.label{display:block;margin:15px 0 7px;font-weight:500}
+input,textarea,[contenteditable]{width:100%;padding:13px 16px;background:#fff;color:#0c2344;font:18px/1.4 system-ui;border:0;border-radius:9px;min-height:50px}
+textarea{height:68px;resize:none} :focus{outline:3px solid #50a9ff;outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}#reader{background:#bac9df}
+#clear{background:#0967db;color:white;font-weight:600;padding:11px 24px;border:none;border-radius:8px;margin-top:24px}
+output{display:inline-block;margin-left:16px;color:#a5e9cf}
+</style>
+<main>
+<h1><span>padside</span>　网页输入测试</h1>
+<p>本页只在设备上验证文字，不联网、不提交，关闭窗口即清空。</p>
+<label for="find">搜索</label><input id="find" type="search" autocomplete="off" placeholder="轻点后用平板输入">
+<label for="note">多行文本</label><textarea id="note" autocomplete="off"></textarea>
+<span class="label" id="chat-title">聊天编辑区</span><div id="chat" role="textbox" aria-multiline="true" contenteditable="true" aria-labelledby="chat-title"></div>
+<div class="row">
+<div><label for="reader">只读框</label><input id="reader" readonly value="这里不应弹出键盘"></div>
+<div><label for="protected">安全输入框</label><input id="protected" type="password" autocomplete="off" placeholder="请勿输入密码"></div>
+</div>
+<button type="button" id="clear">清空测试</button><output id="result">等待测试</output>
+</main>
+<script>
+let edits=0;
+const controls=['find','note','chat'].map(id=>document.getElementById(id));
+function verify(){return controls.map(v=>('value' in v?v.value:v.innerText)).map(s=>s==='你好'?'match':s===''?'empty':'other')}
+document.addEventListener('input',()=>{edits++;document.querySelector('#result').textContent=verify().includes('match')?'收到了正确的测试文字':'已收到编辑事件'});
+document.querySelector('#clear').onclick=()=>{controls.forEach(v=>{if('value'in v)v.value='';else v.textContent=''});edits=0;document.querySelector('#result').textContent='等待测试'};
+</script>
+</html>

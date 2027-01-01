@@ -1,0 +1,33 @@
+MorkSidePad   /   AirPlay 接收
+屏幕扩展和镜像由 macOS 发送端提供。与 Apple Inc. 无关联。
+此模式只处理屏幕画面，不请求受保护的媒体、相册、音乐或遥控数据。
+
+MorkSidePad for Android is distributed under GPL-3.0-only.
+The ARM64, ARMv7 and x86-64 builds use the Android native receiver from
+AirPlayer v0.3.0 (seancheung and contributors) with its upstream dependencies.
+The public release uses an offline source build, API 31 for OpenSSL and
+flexible page alignment for 64-bit libraries. See docs/DISTRIBUTION.md.
+AirPlayer and UxPlay are licensed under GNU GPL v3. See COPYING.
+The Java ABI declarations are adaptations of the public Kotlin bridge at v0.3.0.
+Changes in MorkSidePad: a foreground activity, optional standby, explicit on-screen pairing,
+no HLS or music, Android NSD discovery and a SurfaceView screen decoder.
+The additional padside JNI adapter (GPL-3.0, airplay/native/Receiver.cpp)
+uses AirPlayer's public receiver callbacks to remember verified senders by
+public identity fingerprint in app-private, non-backed-up storage. No user
+PIN or Bluetooth device name is stored by the register. See native/rebuild.py.
+Original sources, build instructions and native submodule revisions:
+https://github.com/seancheung/airplayer/tree/v0.3.0
+https://github.com/seancheung/airplayer/tree/v0.3.0/app/src/main/cpp
+https://github.com/seancheung/UxPlay
+https://github.com/FDH2/UxPlay
+https://github.com/macosforge/alac
+Runtime dependencies include OpenSSL and LLVM libc++.
+https://github.com/openssl/openssl
+https://github.com/llvm/llvm-project/blob/main/libcxx/LICENSE.TXT
+
+Corresponding source, build scripts, notices and unmodified source inputs
+for the released APK are available together at
+https://github.com/intro2marshall/MorkSidePad/releases/tag/v3.0.0
+https://github.com/intro2marshall/MorkSidePad/tree/v3.0.0
+See THIRD_PARTY.txt for additional notices.
+AirPlay is a trademark of Apple Inc.

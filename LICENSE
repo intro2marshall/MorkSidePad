@@ -1,0 +1,23 @@
+MorkSidePad licensing
+
+Copyright (c) 2027 intro2marshall and MorkSidePad contributors
+
+This repository contains separately licensed components. The terms for each
+component apply to that component. They are not interchangeable.
+
+* The Mac application, desktop UI, standalone tools (including the USB relay),
+  tests, documentation and other original files outside src/tablet/ are
+  licensed under the MIT License. See LICENSES/MIT.txt.
+* The Android application in src/tablet/, including the AirPlay integration
+  and native receiver adapter, is licensed under the GNU General Public License,
+  version 3 only (SPDX-License-Identifier: GPL-3.0-only).
+  See LICENSES/GPL-3.0-only.txt. The program is distributed without warranty.
+
+Existing file-level licenses, third-party notices and copyrights are preserved.
+The above grant covers only the rights held by the project contributors.
+Third-party components, SDKs and upstream source archives keep their own terms.
+See docs/THIRD_PARTY.md, src/LICENSE.MacExtend, src/transport/LICENSE.Go,
+src/Keyboard/Lexicon/NOTICE and src/tablet/airplay/NOTICES.txt.
+
+The terms of the MIT License and GNU GPL v3 are provided in LICENSES/.
+Their respective warranty and liability disclaimers apply.

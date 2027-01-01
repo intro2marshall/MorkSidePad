@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+<key>CFBundleExecutable</key><string>MorkSidePad</string>
+<key>CFBundleIdentifier</key><string>local.padside.xiaomi6pro</string>
+<key>CFBundleName</key><string>MorkSidePad</string>
+<key>CFBundleDisplayName</key><string>MorkSidePad</string>
+<key>CFBundleIconFile</key><string>PadSide</string>
+<key>CFBundleIconName</key><string>PadSide</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>3.0.0</string>
+<key>CFBundleVersion</key><string>300</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>LSUIElement</key><true/>
+<key>LSMultipleInstancesProhibited</key><true/>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSAccessibilityUsageDescription</key><string>处理平板触控，按 Mac 四指或平板五指手势在两块屏幕间移动普通窗口。</string>
+<key>NSScreenCaptureUsageDescription</key><string>默认传输扩展桌面。选择无线复制时，将 MacBook 内建屏幕传到已配对的平板。声音跟随需单独开启，不采集麦克风，不保存音视频。</string>
+<key>NSLocalNetworkUsageDescription</key><string>在同一局域网发现平板、核对配对码或重连已配对平板，加密传输副屏画面、触控和开启后跟随焦点的声音。使用 AirPlay 时，响应已配对平板的触控请求。</string>
+<key>NSBonjourServices</key><array><string>_padside._tcp</string></array>
+<key>NSAudioCaptureUsageDescription</key><string>开启声音跟随后，焦点在平板时通过 USB 或已配对的局域网将内建扬声器的声音交给平板播放。不会录制麦克风或保存音频。</string>
+<key>NSHumanReadableCopyright</key><string>Based on MacExtend © 2026 Parag Arora, MIT License</string>
+</dict>
+</plist>

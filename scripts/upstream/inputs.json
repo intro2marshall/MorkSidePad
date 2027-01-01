@@ -1,0 +1,53 @@
+{
+  "archives": {
+    "airplayer.tgz": {
+      "revision": "374f2545fbb0927c566921e76a03c68827dc93a1",
+      "sha256": "cc9302c067542c38e14f82d22c0e276df90a88d5c73f7ac141be9de75ac37c50",
+      "size": 244821,
+      "url": "https://codeload.github.com/seancheung/airplayer/tar.gz/refs/tags/v0.3.0"
+    },
+    "alac.tar.gz": {
+      "revision": "c38887c5c5e64a4b31108733bd79ca9b2496d987",
+      "sha256": "98635ece42fb1c3fceb75eaa4b5164d866e09f0195b3e7ec4085f1123c5e272f",
+      "size": 59774,
+      "url": "https://codeload.github.com/macosforge/alac/tar.gz/c38887c5c5e64a4b31108733bd79ca9b2496d987"
+    },
+    "android-ndk-r27-darwin.zip": {
+      "sha256": "2f2ef00b22fe22c1c9c78fda1b38ea7ffa6528e25eac0b70a92f8cb0093143be",
+      "size": 836135405,
+      "url": "https://dl.google.com/android/repository/android-ndk-r27-darwin.zip",
+      "version": "ndk;27.0.12077973"
+    },
+    "cmake-3.22.1-darwin.zip": {
+      "sha256": "c25d4072e70bbae1bfb0483a85c9237e4c7ceebfd67fe77bbe87d79571f0394f",
+      "size": 38223266,
+      "url": "https://dl.google.com/android/repository/cmake-3.22.1-darwin.zip",
+      "version": "cmake;3.22.1"
+    },
+    "libplist.tar.gz": {
+      "revision": "f41b1ea67045e0c09339974d83e389972d84f166",
+      "sha256": "78babb3267616444233aca10360cd7ac66f60b07aa133e1589edbda4c8e81465",
+      "size": 267065,
+      "url": "https://codeload.github.com/libimobiledevice/libplist/tar.gz/f41b1ea67045e0c09339974d83e389972d84f166"
+    },
+    "openssl-cmake.tar.gz": {
+      "revision": "4edd36a8dab5f85a8f92650b5bdf6e0cab13aab8",
+      "sha256": "52c616b722cd7c11856b996955784b0a90da1b4606563d2727b796d8cd3dd0a2",
+      "size": 12941,
+      "url": "https://codeload.github.com/viaduck/openssl-cmake/tar.gz/4edd36a8dab5f85a8f92650b5bdf6e0cab13aab8"
+    },
+    "openssl.tar.gz": {
+      "sha256": "7bdf55ac20f2779e99e5eca306f824fad2b37dee5a06cc35ed5a8b85a6060010",
+      "size": 18278255,
+      "url": "https://github.com/openssl/openssl/releases/download/openssl-3.4.4/openssl-3.4.4.tar.gz"
+    },
+    "uxplay.tgz": {
+      "revision": "5f5f9357e4bf5d1c972fc2546ee247a231c6bc31",
+      "sha256": "9c203c05479bb594d08bcec06f6f2b29dfc0c66540e78d3839b47fa4d539a8d4",
+      "size": 543236,
+      "url": "https://codeload.github.com/seancheung/UxPlay/tar.gz/5f5f9357e4bf5d1c972fc2546ee247a231c6bc31"
+    }
+  },
+  "sdk_files_sha256": "46627359728bde6ab342db10160eaabe63f3fd7ede9fa47ef5015e1674ffeab8",
+  "source_date_epoch": 1794562226
+}

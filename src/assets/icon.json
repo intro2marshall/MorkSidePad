@@ -1,0 +1,16 @@
+{
+ "fill": { "solid": "extended-srgb:1.00000,1.00000,1.00000,1.00000" },
+ "groups": [{
+    "layers": [{
+        "image-name": "PadSide-White.png",
+        "name": "PadSide",
+        "position": { "scale":0.84, "translation-in-points":[0.0,0.0] },
+        "glass": false
+    }],
+    "name":"Devices",
+    "shadow":{"kind":"neutral","opacity":0.0},
+    "specular":false,
+    "translucency":{"enabled":false,"value":0.0}
+ }],
+ "supported-platforms":{"squares":"shared"}
+}

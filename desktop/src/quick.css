@@ -1,0 +1,58 @@
+.quick-view { background: var(--quick); }
+.quick-panel {
+  display: flex; flex-direction: column; height: 100vh; width: 100vw;
+  background: var(--quick); padding: 11px 11px 0; overflow: hidden;
+}
+.quick-device {
+  display: flex; gap: 8px; height: 72px; align-items: center; border-radius: 13px; background: var(--device);
+  border: 1px solid #8080801c; padding-inline: 11px; flex: none;
+}
+.quick-device-name {
+  display: flex; gap: 13px; flex: 1; align-items: center; min-width: 0; text-align: left;
+  height: 56px; border-radius: 6px;
+}
+.quick-device-name > span:last-child { display: grid; gap: 4px; min-width: 0; }
+.quick-device-name strong, .quick-device-name small { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; line-height: 1.3; }
+.quick-device-name strong { font-size: 16px; letter-spacing: -.025em; }
+.quick-device-name small { color: var(--sub); font-size: 12.5px; }
+.mini { width: 46px; flex: none; position: relative; }
+.mini .dot { position: absolute; right: -2px; bottom: -3px; box-shadow: 0 0 0 2px var(--device); }
+.quick-main { flex: 1; min-height: 0; position: relative; overflow: auto; padding-inline: 1px; }
+.quick-basic, .quick-shortcuts, .quick-extra, .quick-offline {
+  position: relative; display: flex; flex-direction: column; justify-content: center;
+}
+.quick-basic { height: 101px; }
+.quick-shortcuts { height: 90px; }
+.quick-offline { height: 191px; }
+.quick-extra { height: 177px; }
+.quick-shortcuts::before, .quick-extra::before, .quick-footer::before {
+  position: absolute; content: ""; left: 8px; right: 8px; height: 1px; top: 0; background: var(--border);
+}
+.quick-row {
+  display: flex; gap: 13px; align-items: center; min-height: 40px; text-align: start;
+  padding-inline: 10px; border-radius: 8px;
+}
+.quick-row strong { font-size: 14.5px; font-weight: 550; white-space: nowrap; }
+.quick-row > svg { color: var(--sub); }
+.quick-row > svg:last-child { margin-left: -6px; color: var(--faint); }
+.quick-row > span { margin-left: auto; color: var(--sub); font-size: 13px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+button.quick-row:hover:not(:disabled) { background: var(--hover); }
+.quick-row:focus-visible { outline-offset: -3px; }
+.quick-basic .quick-row { min-height: 43px; }
+.quick-row .slider { width: auto; min-width: 0; margin-left: 3px; flex: 1; gap: 6px; }
+.quick-row .slider output { font-size: 13px; min-width: 49px; }
+.quick-row .picker { margin-left: auto; }
+.quick-row .picker select { min-width: 147px; font-size: 14px; }
+.quick-offline p { font-size: 13.5px; line-height: 1.52; color: var(--sub); padding: 4px 10px 8px; }
+.quick-warning { position: sticky; z-index: 1; top: 0; background: var(--quick); padding-top: 5px; }
+.quick-warning .warning { margin: 0; font-size: 12.5px; }
+.quick-footer { flex: none; height: 55px; display: flex; align-items: center; position: relative; gap: 9px; padding: 0 5px 0 8px; }
+.quick-overview { display: flex; align-items: center; gap: 13px; font-size: 15px; font-weight: 500; padding: 6px 4px; border-radius: 6px; }
+.quick-overview:hover { background: var(--hover); }
+.quick-footer .text-btn { margin-left: auto; }
+.quick-footer .menu { z-index: 2; }
+.quick-position:hover { background: var(--hover); }
+.quick-position select { margin-left: auto; border: 0; padding: 3px 0; background: transparent; color: var(--sub); font-size: 13px; }
+.quick-position select:disabled { opacity: .5; }
+/* A hidden status panel can reappear between animation frames. Match the live transport immediately. */
+.quick-device .toggle, .quick-device .toggle span { transition: none; }

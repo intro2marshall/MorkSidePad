@@ -1,0 +1,20 @@
+{
+  "arm64-v8a": {
+    "libairplay_native.so": "68bb855f51cfb624d29f076207ac88ea9cc9f23f07bad471169c7b63376bb46f",
+    "libc++_shared.so": "92ee8da641b969254cc8723f64aa115d36c8ffa87115e38bc9cb89e3eefee839",
+    "libcrypto.so": "36b69d160398b17212186bf97266bdc218e862cd587a8563790fab13254721c5",
+    "libpadside_air.so": "d3d228b0fbea3c5185ed36374f39c2b2624c8236c8abb974aec80370707e5454"
+  },
+  "armeabi-v7a": {
+    "libairplay_native.so": "ffbe50943eb64279a578488761609b2bba61977738cfb8c564912952fa05d407",
+    "libc++_shared.so": "37d4ffc8c166bd8e670971985bc888e89279c771fcbf90ec70a592ad9645c9d7",
+    "libcrypto.so": "f7df2b7522fb7385a88e844bf0b0b5d160ff590f963972ad74ee57549ce0e8a9",
+    "libpadside_air.so": "d91adb698c5e6e3b4107410b93c86ba5394ad689b30a7cdc8957df63adb91a04"
+  },
+  "x86_64": {
+    "libairplay_native.so": "5a56d2ab75b032a32d9ec3ad689a33a2d97683b3941d71491f6c4c9402803aac",
+    "libc++_shared.so": "128bb6e63a08bbd21fba7128223fb6e1016afd76dab9cbc09d9aaf4b0400f4e2",
+    "libcrypto.so": "e130ef16281172dde059900e2c3d84a96d58f84ae3cb62c1caa0f68285c27709",
+    "libpadside_air.so": "ec6516e6abe1ae1ace3880586cfc2ce2c04f815038eedd058cefdb8d21b31e86"
+  }
+}

@@ -1,0 +1,41 @@
+name: 故障反馈
+description: 报告安装、连接、显示、触控或声音问题
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先查看[安装指南](https://github.com/intro2marshall/MorkSidePad/blob/main/docs/SETUP.md)。
+        不要提交配对码、设备标识、地址或完整日志。安全问题请使用[私密反馈](https://github.com/intro2marshall/MorkSidePad/security/advisories/new)。
+  - type: input
+    id: builds
+    attributes:
+      label: Mac 与平板端版本
+      placeholder: "Mac 3.0.0，Android 3.0.0"
+    validations:
+      required: true
+  - type: input
+    id: devices
+    attributes:
+      label: 电脑、平板型号与系统版本
+      description: 请只提供型号和版本，无需序列号。
+    validations:
+      required: true
+  - type: dropdown
+    id: link
+    attributes:
+      label: 连接方式
+      options:
+        - USB
+        - Wi-Fi
+        - AirPlay
+        - 安装或其他
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 操作步骤、预期和实际表现
+      description: 如果问题与高刷有关，请说明是滚动、拖动还是连续动画，以及帧率的测量方式。
+    validations:
+      required: true
